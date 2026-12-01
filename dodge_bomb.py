@@ -49,7 +49,7 @@ def gameover(screen: pg.Surface) -> None:
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
-    時間と共に爆弾が拡大、加速する
+    時間と共に爆弾が拡大、加速するための爆弾Surfaceと加速度リストを作成する関数
     引数：なし
     戻り値：タプル（爆弾Surfaceのリスト、爆弾の加速度のリスト）
     """
@@ -77,7 +77,7 @@ def main():
     bb_rct.centerx = random.randint(0, WIDTH)  # 爆弾の初期横座標
     bb_rct.centery = random.randint(0, HEIGHT)  # 爆弾の初期縦座標
     vx, vy = 5, 5  # 爆弾の移動速度
-    bb_imgs, bb_accs = init_bb_imgs()
+    bb_imgs, bb_accs = init_bb_imgs()  # 爆弾のSurfaceと加速度のリストを得る
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -86,12 +86,12 @@ def main():
                 return
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
             print("ゲームオーバー")
-            gameover(screen)
+            gameover(screen)  # ゲームオーバー画面を表示
             return  # ゲームオーバー
         screen.blit(bg_img, [0, 0])
-        avx = vx*bb_accs[min(tmr//500, 9)]
-        avy = vy*bb_accs[min(tmr//500, 9)]
-        bb_img = bb_imgs[min(tmr//500, 9)]
+        avx = vx*bb_accs[min(tmr//500, 9)]  # 爆弾の加速度を反映した横の移動量
+        avy = vy*bb_accs[min(tmr//500, 9)]  # 爆弾の加速度を反映した縦の移動量
+        bb_img = bb_imgs[min(tmr//500, 9)]  # 爆弾の大きさを変えたSurfaceに更新
         bb_rct.width = bb_img.get_rect().width
         bb_rct.height = bb_img.get_rect().height
 
