@@ -28,6 +28,7 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
         tate = False
     return yoko, tate
 
+
 def gameover(screen: pg.Surface) -> None:
     """
     ゲームオーバーの画面を表示する関数
@@ -47,9 +48,10 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)
 
+
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
-    時間と共に爆弾が拡大、加速するための爆弾Surfaceと加速度リストを作成する関数
+    時間と共に爆弾が拡大、加速するための爆弾Surfaceリストと加速度リストを作成する関数
     引数：なし
     戻り値：タプル（爆弾Surfaceのリスト、爆弾の加速度のリスト）
     """
@@ -62,6 +64,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
         bb_imgs.append(bb_img)
     bb_accs = [a for a in range(1, 11)]
     return bb_imgs, bb_accs
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -88,6 +91,7 @@ def main():
             print("ゲームオーバー")
             gameover(screen)  # ゲームオーバー画面を表示
             return  # ゲームオーバー
+
         screen.blit(bg_img, [0, 0])
         avx = vx*bb_accs[min(tmr//500, 9)]  # 爆弾の加速度を反映した横の移動量
         avy = vy*bb_accs[min(tmr//500, 9)]  # 爆弾の加速度を反映した縦の移動量
