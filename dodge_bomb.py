@@ -84,10 +84,10 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
-        # if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
-        #     print("ゲームオーバー")
-        #     gameover(screen)
-        #     return  # ゲームオーバー
+        if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
+            print("ゲームオーバー")
+            gameover(screen)
+            return  # ゲームオーバー
         screen.blit(bg_img, [0, 0])
         avx = vx*bb_accs[min(tmr//500, 9)]
         avy = vy*bb_accs[min(tmr//500, 9)]
